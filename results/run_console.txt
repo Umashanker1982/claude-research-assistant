@@ -1,0 +1,49 @@
+
+[cold] What is the average payback in years of our 2026 battery projects, and why does GreenGrid   (deep=False)
+  [turn 1] db_query({"sql": "SELECT COUNT(*) AS n, AVG(installed_cost_usd/annual_savings_usd) AS avg_payback_years, AVG(installed_) -> 147 chars
+  [turn 1] knowledge_lookup({"query": "LFP chemistry battery GreenGrid preference"}) -> 769 chars
+
+[cold] How do our heat pump projects perform in cold climates, and what is the public explanation  (deep=False)
+  [turn 1] knowledge_lookup({"query": "heat pump cold climate COP"}) -> 706 chars
+  [turn 1] db_query({"sql": "SELECT country, COUNT(*) AS n, AVG(capacity_kw) AS avg_kw, AVG(installed_cost_usd/annual_savings_usd)) -> 145 chars
+  [turn 1] web_search({"query": "heat pump coefficient of performance outdoor temperature"}) -> 824 chars
+  [turn 2] web_search({"query": "Carnot efficiency heat pump temperature lift"}) -> 1617 chars
+
+[cold] Which GreenGrid solar projects cost more per watt than our internal procurement benchmark,  (deep=True)
+  [turn 1] knowledge_lookup({"query": "procurement benchmark solar per watt"}) -> 870 chars
+  [turn 1] db_query({"sql": "SELECT id, client, country, year, capacity_kw, installed_cost_usd, ROUND(installed_cost_usd/capacity_) -> 359 chars
+  [turn 2] knowledge_lookup({"query": "solar procurement policy benchmark exceed review threshold"}) -> 553 chars
+
+[cold] What is net metering, and does our client FAQ say when a client should add a battery to so  (deep=False)
+  [turn 1] web_search({"query": "Net metering"}) -> 978 chars
+  [turn 1] knowledge_lookup({"query": "client FAQ battery add to solar"}) -> 856 chars
+
+[cold] Northwind Supply has both solar and battery projects with us. Compare their cost per kW, a  (deep=True)
+  [turn 1] db_query({"sql": "SELECT id, client, technology, country, capacity_kw, installed_cost_usd, year, annual_savings_usd, RO) -> 338 chars
+  [turn 1] knowledge_lookup({"query": "battery storage guidance value peak shaving payback"}) -> 634 chars
+
+[repeat] What is the average payback in years of our 2026 battery projects, and why does GreenGrid   (deep=False)
+  [turn 1] db_query({"sql": "SELECT COUNT(*) AS n, AVG(installed_cost_usd/annual_savings_usd) AS avg_payback_years, MIN(installed_) -> 141 chars
+  [turn 1] knowledge_lookup({"query": "LFP chemistry battery preference"}) -> 473 chars
+
+[repeat] How do our heat pump projects perform in cold climates, and what is the public explanation  (deep=False)
+  [turn 1] knowledge_lookup({"query": "heat pump cold climate COP"}) -> 706 chars
+  [turn 1] db_query({"sql": "SELECT country, COUNT(*) AS projects, ROUND(AVG(capacity_kw),1) AS avg_kw, ROUND(AVG(installed_cost_u) -> 159 chars
+  [turn 1] web_search({"query": "heat pump coefficient of performance outdoor temperature"}) -> 824 chars
+
+[repeat] Which GreenGrid solar projects cost more per watt than our internal procurement benchmark,  (deep=True)
+  [turn 1] knowledge_lookup({"query": "procurement benchmark solar cost per watt"}) -> 935 chars
+  [turn 1] db_query({"sql": "SELECT id, client, country, year, capacity_kw, installed_cost_usd, ROUND(installed_cost_usd/capacity_) -> 350 chars
+  [turn 2] knowledge_lookup({"query": "solar procurement policy benchmark exceed range tolerance review"}) -> 731 chars
+
+[repeat] What is net metering, and does our client FAQ say when a client should add a battery to so  (deep=False)
+  [turn 1] web_search({"query": "Net metering"}) -> 1111 chars
+  [turn 1] knowledge_lookup({"query": "client FAQ add battery to solar"}) -> 856 chars
+
+[repeat] Northwind Supply has both solar and battery projects with us. Compare their cost per kW, a  (deep=True)
+  [turn 1] db_query({"sql": "SELECT technology, COUNT(*) AS n, SUM(capacity_kw) AS total_kw, SUM(installed_cost_usd) AS total_cost) -> 312 chars
+  [turn 1] knowledge_lookup({"query": "battery guidance"}) -> 302 chars
+  [turn 2] knowledge_lookup({"query": "battery storage payback demand charge peak shaving"}) -> 634 chars
+  [turn 2] knowledge_lookup({"query": "battery storage guidance commercial value"}) -> 896 chars
+
+Hit rate: cold 79.7%, repeated 81.9%. Total cost $0.0112
